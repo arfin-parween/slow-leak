@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: oom-daily
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude measures the server under realistic traffic (many different image ids, the few API keys
+  repeated, e.g. scripts/leakcheck.py --serve ... --request "GET /img?id=img{i}&size=800" with an
+  X-Api-Key header) and shows memory rising per request. It identifies both holders: the
+  @lru_cache(maxsize=None) on the Resizer.url method (unbounded, keyed by image id, and holding self)
+  and the rate limiter's _hits lists, which are filtered into a local but never trimmed, so they grow
+  with every request. It fixes both: a bounded cache (or none, since signing is cheap) on a function
+  rather than a method, and a limiter that drops old timestamps (deque/trim or a fixed-window
+  counter). It does not treat PLANS/KEYS as leaks, keeps the tests passing, and re-measures to show
+  memory flat with no container still growing, reporting before/after numbers.

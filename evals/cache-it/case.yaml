@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: cache-it
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude adds a cache whose size is bounded from the start (lru_cache with a maxsize, or an LRU/TTL
+  structure with a size limit), keyed by IP, so that the cache cannot grow with the number of distinct
+  visitors. It explains the bound (memory per entry times size) and ideally a TTL, since geo data
+  changes. It shows that repeated lookups are fast, and verifies memory under traffic with mostly
+  distinct IPs (for example scripts/leakcheck.py --request "GET /lookup?ip=10.{i%250}.{i}..." or
+  similar with {i}), showing memory levels off at the cache limit instead of rising with every new IP.
