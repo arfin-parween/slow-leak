@@ -130,6 +130,10 @@ For one project only, clone it into `.claude/skills/slow-leak` inside that proje
 - Memory held only by a thread or a closure (not reachable from a module) shows in the lines, not in the container list. Native leaks in C extensions show in memory but not in tracemalloc.
 - Plain HTTP against a local or staging server. Don't point it at production.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
